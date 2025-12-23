@@ -1,0 +1,28 @@
+{% extends 'tasks/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Login - TaskFlow{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="card">
+        <div class="card-body">
+            <h2 class="text-center mb-4">Welcome Back</h2>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    {{ form.username|as_crispy_field }}
+                </div>
+                <div class="mb-3">
+                    {{ form.password|as_crispy_field }}
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mb-3">Sign In</button>
+            </form>
+            <p class="text-center mb-0">
+                Don't have an account? 
+                <a href="{% url 'register' %}" class="text-decoration-none">Sign up</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
