@@ -6,11 +6,13 @@ from crispy_forms.helper import FormHelper
 from crispy_forms.layout import Layout, Submit, Row, Column, Field
 
 class CustomUserCreationForm(UserCreationForm):
+    first_name = forms.CharField(max_length = 30, required=True)
+    last_name = forms.CharField(max_length = 30, required=True)
     email = forms.EmailField(required=True)
 
     class Meta:
         model = User
-        fields = ("username", "email", "password1", "password2")
+        fields = ("username", "first_name", "last_name", "email", "password1", "password2")
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

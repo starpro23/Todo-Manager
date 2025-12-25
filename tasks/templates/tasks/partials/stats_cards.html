@@ -1,0 +1,19 @@
+<!-- templates/partials/stats_cards.html -->
+<div class="col-md-3 col-sm-6 mb-3">
+    <div class="card stat-card">
+        <div class="card-body">
+            <div class="stat-icon primary">
+                <i class="bi bi-list-task"></i>
+            </div>
+            <h5 class="card-title">Total Tasks</h5>
+            <h2 class="card-text">{{ total_tasks }}</h2>
+            <p class="card-text">
+                <small class="text-{% if task_trend == 'up' %}success{% else %}danger{% endif %}">
+                    <i class="bi bi-arrow-{% if task_trend == 'up' %}up{% else %}down{% endif %}"></i>
+                    {{ task_change_percentage }}% from last week
+                </small>
+            </p>
+        </div>
+    </div>
+</div>
+<!-- Add similar cards for Completed, In Progress, Overdue -->
